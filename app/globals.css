@@ -1,0 +1,439 @@
+@import "tailwindcss";
+
+/*
+ * VEA brand system.
+ *
+ * Ground: warm wool-black, never flat. Every surface is a stack of radial light
+ * (lamp glow), a fine weave and film grain.
+ * Metal: gold leaf, always a vertical foil gradient (light band in the middle),
+ *   so split characters / words keep one continuous metal look per line.
+ * Paper: cream / champagne, also a gradient, for headings and body.
+ * Accent: burgundy spool, used sparingly for the closing CTA and focus states.
+ *
+ * Type: Bodoni Moda (display, high-contrast fashion serif; italic for payoffs)
+ * and Manrope (UI and reading). latin-ext covers ă â î ș ț.
+ */
+:root {
+  --ink-0: #070605;
+  --ink-1: #0d0b09;
+  --ink-2: #15120e;
+  --ink-3: #201b15;
+  --line: rgb(233 213 170 / 0.12);
+  --line-strong: rgb(233 213 170 / 0.28);
+
+  --gold-hi: #fff3cf;
+  --gold-1: #f3d896;
+  --gold-2: #d6ae5e;
+  --gold-3: #a77a32;
+  --gold-4: #6d4c1a;
+
+  --cream: #f4ead6;
+  --champagne: #e2d1ae;
+  --sand: #b7a582;
+  --mist: #8f8573;
+
+  --burgundy: #6e1f2a;
+  --burgundy-deep: #3a0f16;
+
+  --foil: linear-gradient(180deg, #fff4d2 0%, #f1d48f 26%, #c69342 50%, #f4dc9c 68%, #a27532 88%, #7a5621 100%);
+  --foil-sheen: linear-gradient(105deg, #8a6424 0%, #d9b363 18%, #fff2c9 32%, #c99a48 48%, #f2d996 66%, #9b7130 84%, #e7c97f 100%);
+  --paper: linear-gradient(180deg, #fffaf0 0%, #efe2c7 55%, #cdb994 100%);
+  --paper-soft: linear-gradient(180deg, #e9dfcb 0%, #c3b394 100%);
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ink-0: var(--ink-0);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-gold-1: var(--gold-1);
+  --color-gold-2: var(--gold-2);
+  --color-gold-3: var(--gold-3);
+  --color-cream: var(--cream);
+  --color-champagne: var(--champagne);
+  --color-sand: var(--sand);
+  --color-mist: var(--mist);
+  --color-burgundy: var(--burgundy);
+  --color-line: var(--line);
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- base ---------- */
+html {
+  background: var(--ink-0);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100svh;
+  color: var(--champagne);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(120% 60% at 85% -10%, rgb(214 174 94 / 0.09), transparent 60%),
+    radial-gradient(90% 50% at -10% 30%, rgb(110 31 42 / 0.10), transparent 60%),
+    radial-gradient(100% 60% at 50% 110%, rgb(214 174 94 / 0.06), transparent 60%),
+    linear-gradient(180deg, var(--ink-1), var(--ink-0) 40%, var(--ink-1));
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgb(214 174 94 / 0.35);
+  color: var(--gold-hi);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Film grain over everything; fixed, GPU-cheap, pointer-transparent. */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.9  0 0 0 0 0.7  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- surfaces (never flat) ---------- */
+.surface-wool {
+  background:
+    radial-gradient(80% 60% at 20% 0%, rgb(214 174 94 / 0.08), transparent 65%),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.012) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.25) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, var(--ink-2), var(--ink-1));
+}
+.surface-silk {
+  background:
+    radial-gradient(70% 80% at 100% 0%, rgb(243 216 150 / 0.10), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, rgb(110 31 42 / 0.16), transparent 60%),
+    linear-gradient(160deg, #1b1712, #0e0c0a 70%);
+}
+.surface-velvet {
+  background:
+    radial-gradient(70% 70% at 50% 0%, rgb(214 174 94 / 0.18), transparent 60%),
+    radial-gradient(90% 90% at 50% 120%, rgb(0 0 0 / 0.7), transparent 70%),
+    linear-gradient(170deg, #4a1520, var(--burgundy-deep) 55%, #1a070b);
+}
+.card {
+  position: relative;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgb(243 216 150 / 0.06), transparent 50%),
+    linear-gradient(170deg, rgb(32 27 21 / 0.9), rgb(13 11 9 / 0.92));
+  box-shadow: 0 1px 0 rgb(255 240 200 / 0.05) inset, 0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+/* Dashed stitch border inside cards: the tailor's tacking line. */
+.card-stitch::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed rgb(214 174 94 / 0.22);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ---------- type ---------- */
+.t-gold,
+.t-gold-sheen,
+.t-paper,
+.t-paper-soft {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.t-gold { --txt: var(--foil); background-image: var(--txt); }
+.t-paper { --txt: var(--paper); background-image: var(--txt); }
+.t-paper-soft { --txt: var(--paper-soft); background-image: var(--txt); }
+.t-gold-sheen {
+  background-image: var(--foil-sheen);
+  background-size: 250% 100%;
+  animation: sheen 7s linear infinite;
+}
+@keyframes sheen {
+  from { background-position: 0% 50%; }
+  to { background-position: 250% 50%; }
+}
+/*
+ * SplitText pieces carry the metal/paper themselves (background-clip:text breaks
+ * when a clipped element's children are transformed). Only the innermost piece
+ * paints; the split parent paints nothing (.is-split).
+ */
+:is(.t-gold, .t-paper, .t-paper-soft) :is(.sl, .sw, .sc) {
+  background-image: var(--txt);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+:is(.t-gold, .t-paper, .t-paper-soft) :is(.sl:has(.sw, .sc), .sw:has(.sc)) {
+  background-image: none;
+}
+.is-split {
+  background-image: none !important;
+}
+
+/* Line masks get breathing room so Bodoni italic overhangs and descenders are never clipped. */
+.sl-mask,
+.sc-mask {
+  padding: 0.04em 0.08em 0.12em;
+  margin: -0.04em -0.08em -0.12em;
+}
+
+/* No-flash for intro headlines: hidden until JS splits them; shown anyway after 2.5s if JS fails. */
+html.js-motion [data-split-now],
+html.js-motion [data-intro] {
+  visibility: hidden;
+  animation: show-anyway 0s 2.5s forwards;
+}
+@keyframes show-anyway {
+  to { visibility: visible; }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+.type-hero {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(4.2rem, min(19vw, 20svh), 13rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+.type-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 9.5vw, 6.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.type-h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 5.6vw, 2.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.type-lead {
+  font-size: clamp(1.02rem, 3.9vw, 1.28rem);
+  line-height: 1.6;
+  max-width: 38rem;
+}
+.type-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+/* Eyebrow prefix: three stitches. */
+.type-eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--gold-2) 0 5px, transparent 5px 9px);
+}
+.type-index {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.italic-payoff {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- controls ---------- */
+.btn {
+  --h: 3.5rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: var(--h);
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  isolation: isolate;
+  overflow: hidden;
+  transition: box-shadow 0.5s var(--ease-silk);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.97); }
+.btn-gold {
+  color: #1a1207;
+  background: var(--foil-sheen);
+  background-size: 220% 100%;
+  box-shadow: 0 10px 40px -12px rgb(214 174 94 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  animation: sheen 9s linear infinite;
+}
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  border: 1px dashed rgb(60 40 10 / 0.35);
+  pointer-events: none;
+}
+.btn-ghost {
+  color: var(--cream);
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.01));
+  backdrop-filter: blur(10px);
+}
+.btn-ghost:hover { border-color: var(--gold-2); }
+
+/* ---------- stitch motifs ---------- */
+.stitch-h {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--gold-2) 0 7px, transparent 7px 13px);
+  opacity: 0.7;
+}
+.stitch-v {
+  width: 2px;
+  background: repeating-linear-gradient(180deg, var(--gold-2) 0 7px, transparent 7px 13px);
+  opacity: 0.7;
+}
+
+/* Hairline that frames sections like a garment pattern. */
+.pattern-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 100% 25%, 25% 100%;
+  mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent 85%);
+  opacity: 0.35;
+}
+
+.img-tint {
+  filter: saturate(0.92) contrast(1.05);
+}
+
+/* ---------- marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* ---------- details / faq ---------- */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Layout helpers */
+.wrap {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .t-gold-sheen,
+  .btn-gold {
+    animation: none;
+  }
+}
+
+/* ---------- motion polish ---------- */
+
+/* Light catching the foil / glass where the pointer is. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgb(255 248 225 / 0.45), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-silk);
+  pointer-events: none;
+}
+.btn-ghost::before {
+  background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgb(214 174 94 / 0.22), transparent 65%);
+}
+@media (hover: hover) {
+  .btn:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Photos lean with scroll speed (FabricFx sets --skew on <html>). */
+[data-skew] {
+  transform: skewY(var(--skew, 0deg));
+  transform-origin: 50% 50%;
+}
+
+/* Page curtain: covers the first paint only when motion will run; JS takes over
+   (.curtain-ready). If JS never arrives, it lifts itself after 3.5s. */
+.curtain {
+  visibility: hidden;
+  pointer-events: none;
+}
+html.js-motion .curtain {
+  visibility: visible;
+  animation: curtain-failsafe 0s 3.5s forwards;
+}
+html.js-motion .curtain.curtain-ready {
+  animation: none;
+}
+@keyframes curtain-failsafe {
+  to { visibility: hidden; }
+}
+
+/* Phones: grain without blend mode (full-screen overlay blending is the most
+   expensive thing a mobile GPU can be asked to do every frame). */
+@media (max-width: 767px) {
+  .grain {
+    mix-blend-mode: normal;
+    opacity: 0.045;
+  }
+}
